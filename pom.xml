@@ -9,10 +9,10 @@
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
     <groupId>TD</groupId>
-    <artifactId>TD2-Spring</artifactId>
+    <artifactId>TD2-TD3-Spring</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>TD2-Spring</name>
-    <description>TD2-Spring</description>
+    <name>TD2-TD3-Spring</name>
+    <description>TD2-TD3-Spring</description>
     <url/>
     <licenses>
         <license/>

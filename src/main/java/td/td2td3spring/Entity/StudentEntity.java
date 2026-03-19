@@ -1,4 +1,4 @@
-package td.td2spring.Entity;
+package td.td2td3spring.Entity;
 
 public class StudentEntity {
     private String reference;

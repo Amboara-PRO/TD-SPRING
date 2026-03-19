@@ -1,8 +1,8 @@
-package td.td2spring.Controller;
+package td.td2td3spring.Controller;
 
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.bind.annotation.RestController;
-import td.td2spring.Entity.StudentEntity;
+import td.td2td3spring.Entity.StudentEntity;
 
 import java.util.ArrayList;
 import java.util.List;

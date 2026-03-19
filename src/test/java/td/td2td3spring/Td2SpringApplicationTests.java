@@ -1,4 +1,4 @@
-package td.td2spring;
+package td.td2td3spring;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
