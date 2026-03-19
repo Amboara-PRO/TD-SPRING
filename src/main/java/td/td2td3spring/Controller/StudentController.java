@@ -1,5 +1,7 @@
 package td.td2td3spring.Controller;
 
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.bind.annotation.RestController;
 import td.td2td3spring.Entity.StudentEntity;
@@ -13,30 +15,71 @@ public class StudentController {
     private List<StudentEntity> students = new ArrayList<>();
 
     @GetMapping("/welcome")
-    public String welcome(@RequestParam String name){
-        return "Welcome " + name;
+    public ResponseEntity<String> welcome(@RequestParam(required = false) String name) {
+        if (name == null || name.isEmpty()) {
+            return ResponseEntity
+                    .status(HttpStatus.BAD_REQUEST)
+                    .body("Le paramètre 'name' est requis");
+        }
+        return ResponseEntity
+                .status(HttpStatus.OK)
+                .body("Welcome " + name);
     }
 
     @PostMapping("/students")
-    public String addStudent(@RequestBody List<StudentEntity> newStudent){
-        students.addAll(newStudent);
-        String result = "";
-        for (StudentEntity studentEntity : students) {
-            result += studentEntity.getFirstName() + " " + studentEntity.getLastName() + "\n";
+    public ResponseEntity<?> addStudent(@RequestBody List<StudentEntity> newStudents) {
+        try {
+            students.addAll(newStudents);
+            return ResponseEntity
+                    .status(HttpStatus.CREATED)
+                    .body(students);
+        } catch (Exception e) {
+            return ResponseEntity
+                    .status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body("Erreur lors de l'ajout des étudiants");
         }
-        return result;
     }
 
     @GetMapping("/students")
-    public String getStudents(@RequestHeader(value = "Accept", required = false) String accept){
-        if (accept == null || accept.equals("text/plain")) {
-            String result = "";
-            for (StudentEntity studentEntity : students) {
-                result += studentEntity.getFirstName() + " " + studentEntity.getLastName() + "\n";
+    public ResponseEntity<?> getStudents(
+            @RequestHeader(value = "Accept", required = false) String accept) {
+
+        try {
+            if (accept == null) {
+                return ResponseEntity
+                        .status(HttpStatus.BAD_REQUEST)
+                        .body("Header 'Accept' requis");
             }
-            return result;
-        } else {
-            return "Format non supporté";
+
+            if (accept.equals("text/plain")) {
+
+                String result = "";
+                for (StudentEntity s : students) {
+                    result += s.getFirstName() + " " + s.getLastName() + "\n";
+                }
+
+                return ResponseEntity
+                        .status(HttpStatus.OK)
+                        .header("Content-Type", "text/plain")
+                        .body(result);
+            }
+
+            if (accept.equals("application/json")) {
+
+                return ResponseEntity
+                        .status(HttpStatus.OK)
+                        .body(students);
+            }
+
+            return ResponseEntity
+                    .status(HttpStatus.NOT_IMPLEMENTED)
+                    .body("Format non supporté");
+
+        } catch (Exception e) {
+
+            return ResponseEntity
+                    .status(HttpStatus.INTERNAL_SERVER_ERROR)
+                    .body("Erreur serveur");
         }
     }
 }
