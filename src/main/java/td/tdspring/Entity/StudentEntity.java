@@ -1,15 +1,15 @@
-package td.td2td3spring.Entity;
+package td.tdspring.Entity;
 
 public class StudentEntity {
     private String reference;
     private String firstName;
     private String lastName;
-    private int age;
+    private Integer age;
 
     public StudentEntity() {
     }
 
-    public StudentEntity(String reference, String firstName, String lastName, int age) {
+    public StudentEntity(String reference, String firstName, String lastName, Integer age) {
         this.reference = reference;
         this.firstName = firstName;
         this.lastName = lastName;

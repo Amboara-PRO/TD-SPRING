@@ -1,13 +1,13 @@
-package td.td2td3spring;
+package td.tdspring;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class Td2td3SpringApplication {
+public class TdSpringApplication {
 
     public static void main(String[] args) {
-        SpringApplication.run(Td2td3SpringApplication.class, args);
+        SpringApplication.run(TdSpringApplication.class, args);
     }
 
 }
